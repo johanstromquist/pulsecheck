@@ -110,6 +110,13 @@ async def test_health_endpoint(client):
 
 
 @pytest.mark.asyncio
+async def test_readyz_endpoint(client):
+    resp = await client.get("/readyz")
+    assert resp.status_code == 200
+    assert resp.json() == {"status": "ready"}
+
+
+@pytest.mark.asyncio
 async def test_status_endpoint(client):
     resp = await client.get("/api/v1/status")
     assert resp.status_code == 200
