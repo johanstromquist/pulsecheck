@@ -75,6 +75,11 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/readyz")
+def readyz() -> dict:
+    return {"status": "ready"}
+
+
 @app.get("/api/v1/status")
 def status() -> dict:
     uptime_seconds = time.monotonic() - _start_time
